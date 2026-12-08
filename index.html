@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>LaporMasjid Jabodetabek</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b6e4f">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#667085;--bd:#e3e6ea;--pr:#0b6e4f;--prt:#fff;--w:#b45309;--ok:#15803d;--nw:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1a1f26;--tx:#eceff3;--mu:#98a2b3;--bd:#2c333d;--pr:#34d399;--prt:#06281c;--w:#fbbf24;--ok:#4ade80;--nw:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1a1f26;--tx:#eceff3;--mu:#98a2b3;--bd:#2c333d;--pr:#34d399;--prt:#06281c;--w:#fbbf24;--ok:#4ade80;--nw:#f87171;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:520px;margin:0 auto;padding:0 14px 90px}
+header{padding:18px 2px 8px}h1{margin:0;font-size:1.35rem}header p{margin:2px 0 0;color:var(--mu);font-size:.9rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;padding:14px;border:0;background:none;color:var(--mu);font:600 .95rem inherit;font-family:inherit}
+nav button.on{color:var(--pr);box-shadow:inset 0 3px var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px}
+select,input,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:80px;resize:vertical}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--pr);color:var(--prt);font:700 1rem inherit;font-family:inherit;margin-top:16px}
+.btn.s{background:none;border:1px solid var(--bd);color:var(--tx);margin-top:8px;font-weight:600;padding:10px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chk label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0;padding:9px;border:1px solid var(--bd);border-radius:10px;font-size:.9rem}.chk input{width:auto}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.Baru,.Mendesak{color:var(--nw)}.Diproses,.Sedang{color:var(--w)}.Selesai,.Ringan{color:var(--ok)}
+.fc{display:inline-block;font-size:.78rem;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:2px 9px;margin:3px 3px 0 0}
+.meta{color:var(--mu);font-size:.82rem;margin:4px 0}
+.card img{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.note{font-size:.8rem;color:var(--mu);margin-top:14px}
+.empty{text-align:center;color:var(--mu);padding:40px 10px}
+.stats{display:flex;gap:8px;margin:10px 0}.stats div{flex:1;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px}.stats b{display:block;font-size:1.3rem}
+.req{color:var(--nw)}
+a{color:var(--pr)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>LaporMasjid Jabodetabek</h1><p>Laporkan masjid yang kotor, keran rusak, atau fasilitas bermasalah.</p></header>
+
+<section id="v-lapor">
+<div class="card">
+<label for="nama">Nama masjid / musala <span class="req">*</span></label>
+<input id="nama" placeholder="Contoh: Masjid Al-Ikhlas">
+<label for="wil">Wilayah <span class="req">*</span></label>
+<select id="wil"><option>Jakarta</option><option>Bogor</option><option>Depok</option><option selected>Tangerang</option><option>Bekasi</option></select>
+<label for="alm">Alamat lengkap masjid <span class="req">*</span></label>
+<input id="alm" placeholder="Jalan, RT/RW, kelurahan, patokan terdekat">
+<button class="btn s" id="gps" type="button">Tambahkan koordinat GPS (disarankan)</button>
+<div class="meta" id="gpst"></div>
+<label for="ac">Apakah terdapat AC atau kipas angin di masjid?</label>
+<select id="ac"><option>Ada AC</option><option>Ada kipas angin</option><option>Ada AC dan kipas angin</option><option>Tidak ada keduanya</option><option selected>Tidak tahu</option></select>
+<label>Kondisi yang dilaporkan <span class="req">*</span></label>
+<div class="chk" id="msl"></div>
+<label for="urg">Tingkat urgensi</label>
+<select id="urg"><option>Ringan</option><option selected>Sedang</option><option>Mendesak</option></select>
+<label for="des">Keterangan tambahan</label>
+<textarea id="des" placeholder="Contoh: keran wudhu pria nomor 3 patah, air menetes terus sejak seminggu"></textarea>
+<label for="foto">Foto kondisi (sangat membantu)</label>
+<input id="foto" type="file" accept="image/*">
+<button class="btn" id="kirim" type="button">Kirim laporan</button>
+<div class="note">Ini prototipe: laporan tersimpan di perangkat Anda dan belum otomatis sampai ke pengurus masjid atau instansi. Anda bisa menyalin teks laporan lewat tombol Bagikan lalu mengirimkannya ke DKM setempat, atau memakai <a href="https://lapor.go.id" target="_blank" rel="noopener">LAPOR!</a>.</div>
+</div>
+</section>
+
+<section id="v-daftar" hidden>
+<div class="stats"><div><b id="s1">0</b>Baru</div><div><b id="s2">0</b>Diproses</div><div><b id="s3">0</b>Selesai</div></div>
+<input id="q" placeholder="Cari nama masjid atau alamat..." style="margin-bottom:8px">
+<div class="row"><select id="fw"><option value="">Semua wilayah</option><option>Jakarta</option><option>Bogor</option><option>Depok</option><option>Tangerang</option><option>Bekasi</option></select>
+<select id="fs"><option value="">Semua status</option><option>Baru</option><option>Diproses</option><option>Selesai</option></select></div>
+<div id="list"></div>
+</section>
+</div>
+<nav><button id="n1" class="on">Lapor</button><button id="n2">Laporan</button></nav>
+
+<script>
+var KEY="lapor-masjid",MSL=["Lantai / area salat kotor","Toilet kotor","Keran air rusak","Air wudhu tidak mengalir","Tempat wudhu licin / rusak","Lampu mati","Sound system rusak","AC / kipas rusak","Atap bocor","Sampah menumpuk","Karpet / sajadah rusak","Lainnya"];
+var data=[],foto="",coord="";
+try{data=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){data=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("msl").innerHTML=MSL.map(function(f,i){return '<label><input type="checkbox" value="'+i+'">'+f+'</label>'}).join("");
+function tab(t){$("v-lapor").hidden=t!=1;$("v-daftar").hidden=t!=2;$("n1").className=t==1?"on":"";$("n2").className=t==2?"on":"";if(t==2)render();window.scrollTo(0,0)}
+$("n1").onclick=function(){tab(1)};$("n2").onclick=function(){tab(2)};
+$("gps").onclick=function(){
+  $("gpst").textContent="Mencari lokasi... (pastikan Anda sedang berada di masjid)";
+  if(!navigator.geolocation){$("gpst").textContent="GPS tidak tersedia. Alamat lengkap sudah cukup.";return}
+  navigator.geolocation.getCurrentPosition(function(p){coord=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);$("gpst").textContent="Koordinat tersimpan: "+coord},
+  function(){$("gpst").textContent="Lokasi tidak dapat diakses. Alamat lengkap sudah cukup."},{timeout:10000})};
+$("foto").onchange=function(e){
+  var f=e.target.files[0];foto="";if(!f)return;
+  var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+    var s=Math.min(1,640/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);foto=c.toDataURL("image/jpeg",.6)};im.src=r.result};r.readAsDataURL(f)};
+$("kirim").onclick=function(){
+  var nama=$("nama").value.trim(),alm=$("alm").value.trim();
+  var ms=[].slice.call(document.querySelectorAll("#msl input:checked")).map(function(x){return +x.value});
+  if(nama.length<3){alert("Isi nama masjid.");return}
+  if(alm.length<8){alert("Isi alamat lengkap masjid (jalan, kelurahan, patokan).");return}
+  if(!ms.length){alert("Pilih minimal satu kondisi yang dilaporkan.");return}
+  data.unshift({id:Date.now(),nama:nama,wil:$("wil").value,alm:alm,gps:coord,ms:ms,urg:$("urg").value,ac:$("ac").value,des:$("des").value.trim(),foto:foto,st:"Baru",tgl:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})});
+  if(!save()){data[0].foto="";save()}
+  ["nama","alm","des","foto"].forEach(function(i){$(i).value=""});
+  [].forEach.call(document.querySelectorAll("#msl input"),function(x){x.checked=false});
+  $("gpst").textContent="";$("ac").selectedIndex=4;foto="";coord="";tab(2)};
+function render(){
+  var q=$("q").value.toLowerCase(),fw=$("fw").value,fs=$("fs").value,n={Baru:0,Diproses:0,Selesai:0};
+  data.forEach(function(d){n[d.st]++});$("s1").textContent=n.Baru;$("s2").textContent=n.Diproses;$("s3").textContent=n.Selesai;
+  var L=data.filter(function(d){return(!fw||d.wil==fw)&&(!fs||d.st==fs)&&(!q||(d.nama+" "+d.alm).toLowerCase().indexOf(q)>-1)});
+  $("list").innerHTML=L.length?L.map(function(d){
+   return '<div class="card"><div class="top"><b>'+esc(d.nama)+'</b><span class="tag '+d.st+'">'+d.st+'</span></div>'
+   +'<div class="meta">'+esc(d.wil)+' · '+esc(d.alm)+' · '+d.tgl+'</div>'
+   +'<span class="tag '+d.urg+'">Urgensi: '+d.urg+'</span> <span class="fc">AC/kipas: '+(d.ac||"Tidak tahu")+'</span><div>'
+   +d.ms.map(function(i){return '<span class="fc">'+MSL[i]+'</span>'}).join("")+'</div>'
+   +(d.des?'<div style="margin-top:8px">'+esc(d.des)+'</div>':"")
+   +(d.foto?'<img alt="Foto kondisi '+esc(d.nama)+'" src="'+d.foto+'">':"")
+   +(d.gps?'<a class="btn s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+d.gps+'">Buka lokasi di peta</a>':"")
+   +'<div class="row"><button class="btn s" onclick="ub('+d.id+')">Ubah status</button><button class="btn s" onclick="bg('+d.id+')">Bagikan</button></div>'
+   +'<button class="btn s" onclick="hp('+d.id+')">Hapus</button></div>'}).join(""):'<div class="empty">Belum ada laporan. Buat laporan di tab Lapor.</div>'}
+function find(id){return data.filter(function(d){return d.id==id})[0]}
+function ub(id){var d=find(id),o=["Baru","Diproses","Selesai"];d.st=o[(o.indexOf(d.st)+1)%3];save();render()}
+function hp(id){data=data.filter(function(d){return d.id!=id});save();render()}
+function bg(id){
+  var d=find(id),t="Laporan kondisi masjid\n"+d.nama+" ("+d.wil+")\nAlamat: "+d.alm+(d.gps?"\nPeta: https://www.google.com/maps?q="+d.gps:"")+"\nMasalah: "+d.ms.map(function(i){return MSL[i]}).join(", ")+"\nUrgensi: "+d.urg+"\nAC/kipas: "+(d.ac||"Tidak tahu")+(d.des?"\nKeterangan: "+d.des:"");
+  if(navigator.share){navigator.share({text:t}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert("Teks laporan disalin.")},function(){prompt("Salin teks laporan:",t)})}
+  else{prompt("Salin teks laporan:",t)}}
+$("fw").onchange=render;$("fs").onchange=render;$("q").oninput=render;
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
